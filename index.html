@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For my sheep 🐑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Caveat:wght@600&family=Fredoka:wght@500;600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="deco" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i></div>
+
+<!-- Scene 1: opening message -->
+<section class="scene active" id="intro"><div class="wrap">
+  <div class="trio"><div class="side" data-sp="bunny" data-fur="white" data-acc="bow" data-outfit="scarf" data-oc="#ffb3c8" data-eyes="sparkle" data-mood="idle"></div><div data-sp="bear" data-fur="brown" data-acc="bow" data-outfit="scarf" data-oc="#9ad0f5" data-mood="wave"></div><div class="side" data-sp="hamster" data-fur="peach" data-acc="flower" data-eyes="sparkle" data-mood="idle"></div></div>
+  <div class="paper-card">
+    <h1>To my lovely sheep, and my best friend </h1>
+    <p>I have a little quiz for you! Let's see how well you know me and how much of a <span class="ar">شطورة</span> girl you really are. </p>
+    <p class="hand">Good luck, bsbs!</p>
+    <button class="btn" data-go="quiz">Let's Start! 🧸</button>
+  </div>
+</div></section>
+
+<!-- Scene 2: quiz (built by script.js) -->
+<section class="scene" id="quiz"><div class="wrap" id="quizBody"></div></section>
+
+<!-- Scene 3: final message (built by script.js) -->
+<section class="scene" id="final"><div class="wrap" id="finalBody"></div></section>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

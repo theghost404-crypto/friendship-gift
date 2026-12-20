@@ -1,0 +1,206 @@
+:root{--pink:#ffc8dd;--rose:#ff9ebb;--cream:#fff6e5;--blue:#bde0fe;--lav:#cdb4db;--brown:#7a4b2f;--ink:#5b3a29}
+*{box-sizing:border-box}
+body{margin:0;font:600 1.05rem/1.55 "Nunito","Cairo",sans-serif;color:var(--ink);overflow:hidden;
+ background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/28px 28px,linear-gradient(160deg,#ffe3ee,#fff6e5 45%,#dff0ff)}
+h1,h2,.big-say,.counter b,.tally b{font-family:"Fredoka","Cairo",sans-serif;font-weight:600;line-height:1.2}
+.ar{font-family:"Cairo",sans-serif;font-weight:700}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco i{position:absolute;font-style:normal;opacity:.5;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}
+.cloud{position:absolute;height:44px;width:120px;background:#fff;border-radius:44px;opacity:.85;animation:drift 40s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:56px;height:56px;left:16px;top:-26px}.cloud::after{width:44px;height:44px;left:60px;top:-18px}
+.c1{top:6%;left:-150px}.c2{top:78%;left:-150px;animation-delay:-20s;transform:scale(.7)}
+@keyframes drift{to{transform:translateX(calc(100vw + 300px))}}
+/* scenes */
+.scene{position:fixed;inset:0;overflow-y:auto;display:none;padding:1rem}
+.scene.active{display:flex;animation:in .5s cubic-bezier(.2,.9,.3,1) both}
+body.back .scene.active{animation-name:inBack}
+.scene.out{animation:out .38s ease-in both!important}
+@keyframes in{from{opacity:0;transform:translateX(50px) scale(.95)}}
+@keyframes inBack{from{opacity:0;transform:translateX(-50px) scale(.95)}}
+@keyframes out{to{opacity:0;transform:scale(1.06)}}
+.wrap{margin:auto;width:min(640px,100%);text-align:center;position:relative;padding:.5rem 0 1.5rem}
+/* teddy */
+.teddy{width:min(190px,48vw);overflow:visible;filter:drop-shadow(0 8px 0 rgba(122,75,47,.12))}
+.mini .teddy,.cbear .teddy{width:72px}
+.teddy.wave .arm-r{transform-origin:122px 105px;animation:wave 1.1s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-35deg)}}
+.teddy{animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) translateY(-4px)}}
+.teddy .eyes{animation:blink 5s infinite;transform-origin:80px 60px}
+@keyframes blink{95%,100%{transform:scaleY(.1)}}
+.teddy.jump{animation:jump .9s ease-in-out infinite}
+@keyframes jump{40%{transform:translateY(-26px) rotate(-5deg)}}
+/* paper cards */
+.paper-card{position:relative;background:#fffdf7;border:3px solid var(--brown);border-radius:30px;padding:1.8rem 1.4rem 1.5rem;margin-top:1.1rem;box-shadow:7px 7px 0 var(--rose)}
+.paper-card::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,var(--blue) 0 8px,#e8f4ff 8px 16px);opacity:.9;border-radius:4px}
+.paper-card h1{font-size:clamp(1.4rem,5vw,1.9rem);margin:0 0 .8rem}
+.hand{font:600 1.9rem "Caveat",cursive;margin:.4rem 0 1rem}
+h2{font-size:1.9rem;margin:.5rem 0 1rem}
+.btn{font:600 1.1rem "Fredoka","Cairo",sans-serif;color:#fff;background:var(--rose);border:3px solid var(--brown);border-radius:999px;padding:.65rem 1.7rem;cursor:pointer;box-shadow:0 5px 0 var(--brown);transition:transform .12s,box-shadow .12s;margin:.3rem}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brown)}
+.btn.alt{background:var(--blue);color:var(--brown)}
+.btn:disabled{background:#e8dcd2;color:#a89484;border-color:#c4b2a2;box-shadow:0 5px 0 #c4b2a2;cursor:not-allowed;transform:none}
+button:focus-visible{outline:3px dashed var(--brown);outline-offset:3px}
+/* quiz */
+.qtop{display:flex;justify-content:flex-end;align-items:center;min-height:84px;margin-bottom:.4rem}
+.counter{display:flex;align-items:center;gap:.3rem;background:#fffdf7;border:3px solid var(--brown);border-radius:26px;padding:.2rem .9rem .2rem .3rem;box-shadow:4px 4px 0 var(--rose);text-align:left}
+.counter small{display:block;font-size:.85rem;line-height:1}.counter b{font-size:2rem;display:block;line-height:1}
+.cbear .teddy{width:58px;animation:none}
+.counter.bump{animation:cbump .6s}.counter.bump .cbear{animation:hop .6s}
+@keyframes cbump{40%{transform:scale(1.18) rotate(-4deg);background:#fff0f5}}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.say{min-height:2.2rem;font:600 1.1rem "Fredoka","Cairo",sans-serif;opacity:0;transition:opacity .2s}
+.say.show{opacity:1}.say.good{color:#2f9e5b}.say.bad{color:#d6537a}
+.prog{margin:.2rem 0 .8rem;opacity:.8}
+.qcard{background:#fffdf7;border:3px solid var(--brown);border-radius:28px;padding:1.4rem 1.1rem;box-shadow:7px 7px 0 var(--blue)}
+.qcard.enter{animation:in .4s both}.qcard.leave{animation:qout .3s both}
+@keyframes qout{to{opacity:0;transform:translateX(-50px) scale(.95)}}
+.q{font:600 1.3rem/1.35 "Fredoka","Cairo",sans-serif;margin:.2rem 0 1.1rem}
+.opts{display:grid;gap:.6rem}
+.opt{font:inherit;color:inherit;background:#fff;border:2.5px solid var(--brown);border-radius:18px;padding:.7rem 1rem;cursor:pointer;transition:transform .12s,background .15s}
+.opt:hover{transform:scale(1.02);background:#fff0f5}
+.opt.dim{cursor:default;opacity:.55;transform:none}
+.opt.right{background:#b8f2c9;opacity:1;animation:pick .4s}
+.opt.wrong{background:#ffb8c8;opacity:1;animation:shake .4s}
+@keyframes pick{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* results */
+.results{padding-top:1rem}.results h2{padding:0}
+.tally{display:flex;justify-content:center;gap:1rem;margin:.5rem 0 1rem;flex-wrap:wrap}
+.tally>div{background:#fffdf7;border:3px solid var(--brown);border-radius:24px;padding:.6rem 1.4rem;box-shadow:4px 4px 0 var(--lav);min-width:140px}
+.tally small{display:block}.tally b{font-size:3rem}.tally em{font-size:1.3rem;opacity:.6;font-style:normal}
+/* misc */
+.punch{font:600 1.35rem/1.4 "Fredoka","Cairo",sans-serif;background:#fff1bf;border:3px solid var(--brown);padding:1rem;border-radius:20px;transform:rotate(-1deg);animation:in .6s both .2s}
+#why{animation:in .5s both}.big-say{font-size:1.6rem;margin:0 0 1rem}
+.pop{position:fixed;z-index:30;pointer-events:none;font-size:1.5rem;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(40deg);opacity:0}}
+@media(max-width:480px){.gift{width:130px}.gift .lid{width:118px}.gift .box{width:106px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.say{margin:.4rem auto .6rem;max-width:100%;display:flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.3rem 1.2rem;border:3px solid var(--brown);border-radius:24px;font:600 1.3rem/1.2 "Fredoka","Cairo",sans-serif;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);position:relative;width:fit-content}
+.say.show{opacity:1;transform:none}
+.say.good{background:#d7f7e2;color:#1f7d48;box-shadow:4px 4px 0 #9fe0b8}.say.bad{background:#ffdbe3;color:#c23e66;box-shadow:4px 4px 0 #ffb0c4}
+.say::before{content:"";position:absolute;top:-11px;left:calc(50% - 9px);width:16px;height:16px;background:inherit;border-left:3px solid var(--brown);border-top:3px solid var(--brown);transform:rotate(45deg)}
+.pbar{height:18px;border:3px solid var(--brown);border-radius:99px;background:#fff;margin:.2rem 0 0;position:relative}
+.pbar i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--rose) 0 10px,#ffb3cb 10px 20px);transition:width .6s cubic-bezier(.3,1.4,.5,1);position:relative}
+.pbar i::after{content:"♥";position:absolute;right:-12px;top:-9px;color:#ff4d85;font-size:1.3rem;text-shadow:0 0 0 #fff;-webkit-text-stroke:1.5px var(--brown)}
+.qcard{position:relative}.qcard::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:24px;transform:translateX(-50%) rotate(2deg);background:repeating-linear-gradient(45deg,var(--lav) 0 8px,#e7dcf0 8px 16px);border-radius:4px}
+.opt.picked{background:var(--lav);transform:scale(.98)}
+.crowd{display:flex;justify-content:center;align-items:flex-end;margin-bottom:.4rem}
+.crowd .teddy{width:92px;margin:0 -6px;animation:jump .9s ease-in-out infinite;animation-delay:var(--d)}
+.crowd .teddy:nth-child(3){width:120px}
+.seq,.punch.seq{animation:rise2 .6s both;animation-delay:var(--d)}
+@keyframes rise2{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.finalmsg{margin-top:1.4rem}
+@media(max-width:480px){.stage{height:112px}.bear{width:84px}.bear.b2{width:100px}.say{font-size:1.1rem}.crowd .teddy{width:68px}.crowd .teddy:nth-child(3){width:90px}}
+
+/* more life */
+.trio{display:flex;align-items:flex-end;justify-content:center;gap:.2rem}
+.trio .teddy{width:min(150px,34vw)}.trio .side .teddy{width:min(100px,24vw)}
+.trio .side:last-child .teddy{animation-delay:-1.5s}
+.paper-card{animation:bobCard 5s ease-in-out infinite}@keyframes bobCard{50%{transform:translateY(-6px)}}
+.paper-card h1{animation:wobble 4s ease-in-out infinite}@keyframes wobble{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-1.5deg)}95%{transform:rotate(1.5deg)}}
+.btn:not(:disabled){animation:wiggle 3.2s ease-in-out infinite}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0) scale(1)}90%{transform:rotate(-3deg) scale(1.05)}94%{transform:rotate(3deg) scale(1.05)}}
+.btn:hover{animation:none;transform:translateY(-3px) scale(1.05)}
+.qcard.enter{animation:cardIn .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.9)}}
+.qcard.enter .opt{animation:optIn .5s cubic-bezier(.3,1.5,.5,1) both}
+.qcard.enter .opt:nth-child(1){animation-delay:.1s}.qcard.enter .opt:nth-child(2){animation-delay:.18s}.qcard.enter .opt:nth-child(3){animation-delay:.26s}.qcard.enter .opt:nth-child(4){animation-delay:.34s}
+@keyframes optIn{from{opacity:0;transform:translateX(-30px) scale(.9)}}
+.opt:hover:not(.dim){transform:scale(1.03) rotate(-.6deg)}
+.pbar i{animation:glow 1.6s ease-in-out infinite}@keyframes glow{50%{filter:brightness(1.12) saturate(1.2)}}
+.pbar i::after{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.3)}}
+.bear:hover .teddy.m-idle{animation:jump .6s ease-in-out}
+.counter{animation:bobCard 3s ease-in-out infinite}
+.tally>div{animation:rise2 .7s both}.tally>div:nth-child(2){animation-delay:.2s}
+.results h2,#finalBody>h2{animation:rise2 .7s both .1s}
+.rain{position:fixed;top:-30px;z-index:25;pointer-events:none;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#deco i:nth-child(odd){animation-name:float2}@keyframes float2{50%{transform:translateY(14px) scale(1.25)}}
+
+/* True/False tag + side-by-side buttons */
+.tf-tag{display:inline-block;background:var(--lav);border:2.5px solid var(--brown);border-radius:99px;padding:.1rem .8rem;font:600 .95rem "Fredoka",sans-serif}
+.opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{font:600 1.15rem "Fredoka",sans-serif;padding:.9rem 1rem}
+/* star counter */
+.starnum{position:relative;width:62px;height:60px;display:grid;place-items:center}
+.starnum svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:starPulse 2.4s ease-in-out infinite}
+.counter .starnum b{position:relative;font-size:1.5rem;color:var(--brown);margin-top:3px}
+@keyframes starPulse{50%{transform:scale(1.08) rotate(6deg)}}
+.counter{padding:.2rem .9rem .2rem .3rem}
+.counter.bump .starnum svg{animation:starSpin .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes starSpin{from{transform:scale(.6) rotate(-180deg)}60%{transform:scale(1.5) rotate(20deg)}to{transform:scale(1)}}
+/* comic speech bubbles */
+.say{text-transform:uppercase;letter-spacing:.02em;font-size:1.2rem;text-align:center;border-width:4px;border-radius:30px;padding:.5rem 1.4rem;transition:opacity .2s}
+.say.good,.say.bad{background-image:radial-gradient(rgba(255,255,255,.6) 22%,transparent 24%);background-size:10px 10px}
+.say.good{background-color:#fff3a3;color:#d6336c;box-shadow:5px 5px 0 #ffb703}
+.say.bad{background-color:#ffc2d1;color:#a4133c;box-shadow:5px 5px 0 #ff8fa3}
+.say.show.good{animation:bubblePop .6s cubic-bezier(.3,1.6,.5,1) both,bubbleBounce 1.1s ease-in-out .6s infinite}
+.say.show.bad{animation:bubblePop .6s cubic-bezier(.3,1.6,.5,1) both,bubbleShake .35s linear .6s 4}
+@keyframes bubblePop{from{opacity:0;transform:scale(.2) rotate(-10deg)}60%{transform:scale(1.15) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes bubbleBounce{50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes bubbleShake{25%{transform:translateX(-6px) rotate(-1.5deg)}75%{transform:translateX(6px) rotate(1.5deg)}}
+
+/* ===== kawaii animal world ===== */
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:.5rem;height:150px;margin-top:.2rem}
+.pal{flex:none;width:calc(var(--s) * 26vw);max-width:calc(var(--s) * 112px)}
+.pal .teddy{width:100%;display:block;overflow:visible;transform-origin:50% 100%}
+.shelf{display:flex;justify-content:space-around;align-items:flex-end;height:76px;margin-top:.9rem}
+.pal.tiny{width:calc(var(--s) * 15vw);max-width:calc(var(--s) * 64px)}
+.teddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.teddy .look{animation:look 9s ease-in-out infinite}
+@keyframes look{0%,18%,100%{transform:none}28%,45%{transform:translateX(-2.5px)}58%,75%{transform:translateX(2.5px)}85%{transform:none}}
+.teddy .ear{transform-box:fill-box;transform-origin:50% 100%;animation:earWig 6s ease-in-out infinite}
+@keyframes earWig{0%,86%,100%{transform:none}90%{transform:rotate(-6deg)}95%{transform:rotate(5deg)}}
+.teddy .tail{transform-origin:108px 142px;animation:tailWag 2.2s ease-in-out infinite alternate}
+@keyframes tailWag{to{transform:rotate(10deg)}}
+/* idle personalities */
+.sp-bunny.m-idle{animation:bunnyHop 4.4s ease-in-out infinite}
+@keyframes bunnyHop{0%,66%,100%{transform:none}72%{transform:translateY(-16px)}80%{transform:none}86%{transform:translateY(-8px)}92%{transform:none}}
+.sp-hamster.m-idle{animation:hamWiggle 3.2s ease-in-out infinite}
+@keyframes hamWiggle{0%,55%,100%{transform:none}62%{transform:rotate(-4deg) translateY(-3px)}70%{transform:rotate(4deg)}78%{transform:rotate(-3deg) translateY(-2px)}86%{transform:none}}
+.sp-cat.m-idle,.sp-sheep.m-idle{animation:sway 5s ease-in-out infinite}
+.sp-bear.m-idle .arm-r{transform-origin:113px 112px;animation:waveIdle 8s ease-in-out infinite}
+@keyframes waveIdle{0%,80%,100%{transform:none}85%{transform:rotate(-125deg)}89%{transform:rotate(-100deg)}93%{transform:rotate(-125deg)}97%{transform:rotate(-100deg)}}
+.pal .teddy.m-idle,.pal .teddy.m-idle .arm-r{animation-delay:var(--d,0s)}
+.pal:hover .teddy.m-idle{animation:hopSoft .6s ease-in-out}
+/* gentle reactions */
+@keyframes hopSoft{40%{transform:translateY(-14px)}}
+.m-hop{animation:hopSoft .7s ease-in-out 3}
+.m-smile{animation:sway 3s ease-in-out infinite}
+.m-wave{animation:sway 3s ease-in-out infinite}
+.m-wave .arm-r{transform-origin:114px 118px;animation:waveArm .55s ease-in-out infinite alternate}
+@keyframes waveArm{from{transform:rotate(10deg)}to{transform:rotate(-24deg)}}
+.m-clap{animation:hopSoft 1s ease-in-out 2}
+.m-clap .arm-l{animation:clapL .28s ease-in-out infinite alternate}.m-clap .arm-r{animation:clapR .28s ease-in-out infinite alternate}
+@keyframes clapL{to{transform:translateX(9px)}}@keyframes clapR{to{transform:translateX(-9px)}}
+.m-hifiveR .arm-r{transform-origin:118px 118px;animation:hfR .5s ease-in-out 4 alternate}
+.m-hifiveL .arm-l{transform-origin:42px 118px;animation:hfL .5s ease-in-out 4 alternate}
+@keyframes hfR{to{transform:translateX(8px) rotate(10deg)}}@keyframes hfL{to{transform:translateX(-8px) rotate(-10deg)}}
+.m-hifiveR,.m-hifiveL{animation:sway 2.4s ease-in-out infinite}
+.m-confused{animation:confTilt 2.6s ease-in-out infinite}@keyframes confTilt{50%{transform:rotate(-4deg)}}
+.m-pout,.m-sideeye{animation:sway 5s ease-in-out infinite}
+.m-shrug{animation:shrugBob .9s ease-in-out 3}@keyframes shrugBob{50%{transform:translateY(3px) scaleY(.97)}}
+.m-shrug .arm-l,.m-shrug .arm-r{animation:armUp .9s ease-in-out 3}@keyframes armUp{50%{transform:translateY(-5px)}}
+.fx-h{animation:rise 1.5s ease-out infinite}.fx-s{animation:twinkle .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.fx-q{animation:bobQ 1.4s ease-in-out infinite}.fx-d{animation:drip 1.6s ease-in infinite}
+@keyframes rise{from{transform:translateY(8px);opacity:0}30%{opacity:1}to{transform:translateY(-14px);opacity:0}}
+@keyframes twinkle{to{transform:scale(1.3) rotate(15deg)}}
+@keyframes bobQ{50%{transform:translateY(-5px)}}@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(10px);opacity:0}}
+/* natural comic bubble */
+.say{text-transform:none;font:600 1.15rem/1.25 "Fredoka","Cairo",sans-serif;letter-spacing:0;background:#fff;border:3px solid var(--brown);border-radius:26px;padding:.55rem 1.2rem;max-width:min(92%,460px);box-shadow:3px 4px 0 rgba(122,75,47,.22)}
+.say.good,.say.bad{background-image:none}
+.say.good{background-color:#fffbe6;color:#b4366a;box-shadow:3px 4px 0 #ffe08a}
+.say.bad{background-color:#fff0f3;color:#8a4a5e;box-shadow:3px 4px 0 #ffc2d1}
+.say.show.good{animation:bubblePop2 .45s cubic-bezier(.3,1.4,.5,1) both,bubbleFloat 3s ease-in-out .5s infinite}
+.say.show.bad{animation:bubblePop2 .45s cubic-bezier(.3,1.4,.5,1) both,bubbleWob 2.6s ease-in-out .5s infinite}
+@keyframes bubblePop2{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bubbleFloat{50%{transform:translateY(-4px)}}@keyframes bubbleWob{50%{transform:rotate(-1deg)}}
+.say.good::after,.say.bad::after{position:absolute;right:-6px;top:-14px;font-size:1.3rem}
+.say.good::after{content:"✦";color:#ffc233;animation:twinkle .8s ease-in-out infinite alternate}.say.bad::after{content:"…";color:#c9a0ae}
+.crowd .teddy{animation:hopSoft 1.8s ease-in-out infinite;animation-delay:var(--d)}
+/* background world */
+#deco::before{content:"";position:absolute;left:-5%;right:-5%;bottom:-30px;height:150px;background:radial-gradient(ellipse 45% 100% at 20% 100%,#d9f3d5 0 98%,transparent 100%),radial-gradient(ellipse 50% 85% at 78% 100%,#c8ecd6 0 98%,transparent 100%),radial-gradient(circle at 12% 40%,#fff 0 4px,transparent 5px),radial-gradient(circle at 34% 55%,#ffb3c8 0 4px,transparent 5px),radial-gradient(circle at 63% 35%,#fff 0 4px,transparent 5px),radial-gradient(circle at 88% 50%,#ffd9a0 0 4px,transparent 5px);opacity:.9}
+@media(max-width:480px){.stage{height:126px;gap:.3rem}.shelf{height:64px}.say{font-size:1rem}}
